@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animatrix · tu ecuación en 0 y 1</title>
+  <meta name="description" content="Escribe tu ecuación favorita, anímala en una lluvia de ceros y unos estilo Matrix y úsala como fondo de pantalla en tu Mac.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Animatrix">
+  <meta property="og:description" content="Tu ecuación favorita, viva en código binario. / Your favorite equation, alive in binary.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://joaquinpinillah.github.io/Animatrix/">
+  <link rel="canonical" href="https://joaquinpinillah.github.io/Animatrix/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+  <!-- El texto en español va escrito aquí para que la página tenga contenido sin JavaScript
+       (buscadores, vistas previas de enlaces). src/i18n.js lo sustituye al cambiar de idioma. -->
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="logo" href="index.html">ANIMATRIX</a>
+    <nav>
+      <a href="#gallery" data-i18n="nav.gallery">Galería</a>
+      <a href="#wallpaper" data-i18n="nav.wallpaper">Fondo de pantalla</a>
+      <button id="lang" class="lang" aria-label="Language / Idioma" data-i18n="lang.other">EN</button>
+      <a class="btn small" href="app.html" data-i18n="nav.create">Crear</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow" data-i18n="home.eyebrow">ecuaciones → 0 y 1</p>
+      <h1 data-i18n-html="home.title">Tu ecuación favorita,<br>viva en código binario.</h1>
+      <p class="lead" data-i18n="home.lead">Escribe cualquier fórmula y mírala animarse en una lluvia de ceros y unos. Después conviértela en el fondo de pantalla de tu Mac.</p>
+      <form class="terminal" id="tryForm" autocomplete="off">
+        <label class="prompt" for="try" aria-hidden="true">&gt;</label>
+        <input id="try" spellcheck="false" autocapitalize="off" autocomplete="off" enterkeyhint="go"
+               aria-label="Escribe una ecuación" data-i18n-aria="home.tryLabel" aria-describedby="tryHint tryErr">
+        <button class="go" type="submit" aria-label="Abrir en el editor" data-i18n-aria="home.tryGo" data-i18n-title="home.tryGo">↵</button>
+      </form>
+      <p class="try-hint" id="tryHint" data-i18n-html="home.tryHint">Escribe aquí tu propia ecuación (por ejemplo <code>y = sin(x - t)</code>) y pulsa <b>Enter</b> para abrirla en el editor.</p>
+      <p class="try-err" id="tryErr" aria-live="polite"></p>
+      <div class="ctas">
+        <a class="btn" id="ctaCreate" href="app.html" data-i18n="home.cta">Crear mi animación</a>
+        <a class="btn ghost" href="#wallpaper" data-i18n="home.cta2">Usar como fondo de pantalla</a>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+      <h2 data-i18n="home.galleryTitle">Galería</h2>
+      <p class="sub" data-i18n="home.gallerySub">Haz clic en una para abrirla en el editor y hacerla tuya.</p>
+      <div id="grid" class="grid"></div>
+    </section>
+
+    <section id="wallpaper" class="wallpaper">
+      <div class="mac" aria-hidden="true">
+        <div class="screen">
+          <canvas id="macCanvas"></canvas>
+          <div class="menubar"><span></span><span class="clock" id="macClock"></span></div>
+        </div>
+        <div class="base"></div>
+      </div>
+      <div class="wp-text">
+        <h2 data-i18n="home.wpTitle">Fondo de pantalla animado en tu Mac</h2>
+        <p data-i18n-html="home.wpLead">macOS no admite fondos animados por sí solo. <b>Plash</b>, una app gratuita, muestra cualquier página web como fondo de escritorio: ahí entra Animatrix.</p>
+        <ol>
+          <li data-n="01" data-i18n-html="home.wp1">Instala <a href="https://sindresorhus.com/plash" target="_blank" rel="noopener">Plash</a> (gratis, Mac App Store).</li>
+          <li data-n="10" data-i18n-html="home.wp2">En el editor pulsa <b>Fondo de pantalla</b> y copia el enlace.</li>
+          <li data-n="11" data-i18n-html="home.wp3">En el menú de Plash elige <b>Add Website…</b>, pega el enlace y listo.</li>
+        </ol>
+        <p class="tip" data-i18n-html="home.wpTip1">Consejo: elige <b>30 fps</b> para ahorrar batería; se ve igual de fluido como fondo.</p>
+        <p class="tip" data-i18n-html="home.wpTip2">¿Prefieres una imagen fija? En el editor exporta una <b>imagen</b> con el tamaño <b>Mi pantalla</b> y elígela en Ajustes del Sistema → Fondo de pantalla.</p>
+        <p class="tip" data-i18n-html="home.wpOther">¿No usas Mac? En el editor exporta un <b>vídeo</b> o una <b>imagen</b> y úsalo como fondo en Windows, en el móvil o donde quieras.</p>
+        <a class="btn" href="app.html" data-i18n="home.wpCta">Crear mi fondo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer data-i18n="home.footer">Animatrix · hecho con matemáticas. Sin cuentas y sin rastreo: todo se guarda en tu navegador.</footer>
+
+  <script src="src/i18n.js"></script>
+  <script src="src/m3_tiempo/easing.js"></script>
+  <script src="src/m1_parser/mathlib.js"></script>
+  <script src="src/m1_parser/lexer.js"></script>
+  <script src="src/m1_parser/parser.js"></script>
+  <script src="src/m1_parser/compiler.js"></script>
+  <script src="src/m1_parser/program.js"></script>
+  <script src="src/m2_coordenadas/viewport.js"></script>
+  <script src="src/m2_coordenadas/cellgrid.js"></script>
+  <script src="src/m4_render/scene.js"></script>
+  <script src="src/m4_render/matrix.js"></script>
+  <script src="src/m4_render/exporter.js"></script>
+  <script src="src/app/presets.js"></script>
+  <script src="src/app/landing.js"></script>
+</body>
+</html>
