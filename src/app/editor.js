@@ -123,7 +123,7 @@
     const p = AX.Presets.find(q => q.id === scene.preset);
     if (p) scene.name = AX.presetName(p);
     if ($('#eq').classList.contains('bad')) applyEquation($('#eq').value);
-    document.title = 'Animatrix · ' + (I18N.lang === 'es' ? 'Editor' : 'Editor');
+    document.title = 'Animatrix · Editor');
     syncSettings();
   }
 
