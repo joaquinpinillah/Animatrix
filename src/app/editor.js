@@ -56,7 +56,7 @@
     if (prog.ok) {
       scene.eq = text;
       const p = AX.Presets.find(q => q.id === scene.preset);
-      if (p && p.eq !== text) { scene.preset = undefined; scene.name = 'Animatronix'; }
+      if (p && p.eq !== text) { scene.preset = undefined; scene.name = 'Animatrix'; }
       input.classList.remove('bad');
       err.textContent = '';
       save();
