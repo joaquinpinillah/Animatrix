@@ -144,7 +144,7 @@
       cv.width = sw * (LEVELS + 1); cv.height = sh * 2;
       const ctx = cv.getContext('2d');
       const [R, G, B] = hexToRgb(this.settings.color);
-      ctx.font = `700 ${Math.round(g.ch * 0.78)}px ui-monospace, "SF Mono", Menlo, Consolas, monospace`;
+      ctx.font = `700 ${Math.round(g.ch * 0.551)}px ui-monospace, "SF Mono", Menlo, Consolas, monospace`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       for (let ch = 0; ch < 2; ch++) {
