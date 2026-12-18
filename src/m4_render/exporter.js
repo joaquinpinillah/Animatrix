@@ -10,8 +10,8 @@
   'use strict';
 
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const slug = s => (String(s || 'animatronix').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'animatronix');
+  const slug = s => (String(s || 'animatrix').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'animatrix');
 
   function offscreen(scene, w, h, mouse) {
     const canvas = document.createElement('canvas');
